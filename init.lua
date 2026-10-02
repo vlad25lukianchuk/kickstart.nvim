@@ -641,6 +641,29 @@ require('lazy').setup({
         dockerls = {},
         bashls = {},
         jsonls = {},
+        texlab = {
+          settings = {
+            texlab = {
+              auxDirectory = 'build', -- generated files live in build/ (see .latexmkrc)
+              build = {
+                executable = 'latexmk',
+                args = { '-pdf', '-interaction=nonstopmode', '-synctex=1', '%f' },
+                onSave = true,
+                logDirectory = 'build', -- so build errors/warnings still surface in nvim
+                pdfDirectory = 'build', -- where the PDF is (used by forward search later)
+              },
+              chktex = {
+                onOpenAndSave = true,
+                onEdit = false,
+              },
+              latexFormatter = 'latexindent',
+              latexindent = {
+                ['local'] = 'latexindent.yaml',
+                modifyLineBreaks = false,
+              },
+            },
+          },
+        },
         -- qmlls = {},
         -- gopls = {},
         -- rust_analyzer = {},
@@ -769,7 +792,7 @@ require('lazy').setup({
         -- Disable "format_on_save lsp_fallback" for languages that don't
         -- have a well standardized coding style. You can add additional
         -- languages here or re-enable it for the disabled ones.
-        local disable_filetypes = { c = false, cpp = false }
+        local disable_filetypes = { sh = true, c = false, cpp = false }
         if disable_filetypes[vim.bo[bufnr].filetype] then
           return nil
         else
@@ -785,6 +808,7 @@ require('lazy').setup({
         c = { 'clang-format' },
         cpp = { 'clang-format' },
         markdown = { 'prettier' },
+        sh = {},
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
         --
