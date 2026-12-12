@@ -8,7 +8,9 @@ vim.api.nvim_create_user_command('Cssi', 'LspClangdShowSymbolInfo', {})
 ---@type table<string, vim.lsp.Config>
 local servers = {
   clangd = {
-    filetypes = { 'c', 'cc', 'cpp' },
+    -- nvim-lspconfig's list without `c.doxygen` and `cpp.doxygen`, which
+    -- `:checkhealth vim.lsp` reports as unknown filetypes.
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
   },
   cmake = {
     -- cmake-language-server reads this from the LSP init options, and accepts
@@ -48,19 +50,17 @@ local servers = {
   pylsp = {
     settings = {
       pylsp = {
-        configurationSources = { 'flake8', 'pylint', 'yapf' },
+        configurationSources = { 'flake8' },
         plugins = {
           flake8 = {
             enabled = true,
-            ignore = { 'E111', 'E114', 'E125', 'E121', 'E131' },
-            maxLineLength = 80,
           },
           black = { enabled = false },
           autopep8 = { enabled = false },
           mccabe = { enabled = false },
           pycodestyle = { enabled = false },
           pyflakes = { enabled = false },
-          pylint = { enabled = false }, -- does not work in venv
+          pylint = { enabled = false },
           yapf = { enabled = false },
         },
       },
@@ -87,7 +87,7 @@ local tools = {
   'jsonlint',
   'markdownlint', -- nvim-lint, markdown
   'prettier', -- conform, markdown
-  'pylint', -- nvim-lint, python
+  -- 'pylint', -- nvim-lint, python
   'shellcheck',
   'shfmt',
   'yapf', -- conform, python

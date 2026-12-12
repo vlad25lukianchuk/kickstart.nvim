@@ -11,6 +11,9 @@ return {
       python = true,
       c = true,
       cpp = true,
+      -- No conform formatter for cmake: `lsp_format = 'fallback'` hands it to
+      -- cmake-language-server, which runs the `cmake-format` found on $PATH.
+      cmake = true,
       markdown = true,
     }
     if enabled_filetypes[vim.bo[bufnr].filetype] then
