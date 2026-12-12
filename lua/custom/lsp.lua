@@ -11,7 +11,11 @@ local servers = {
     filetypes = { 'c', 'cc', 'cpp' },
   },
   cmake = {
-    buildDirectory = { 'build', 'cmake-build-*' },
+    -- cmake-language-server reads this from the LSP init options, and accepts
+    -- a single directory rather than a list of candidates.
+    init_options = {
+      buildDirectory = 'build',
+    },
   },
   ruby_lsp = {},
   rubocop = {},
@@ -81,8 +85,12 @@ local tools = {
   'clang-format',
   'flake8',
   'jsonlint',
+  'markdownlint', -- nvim-lint, markdown
+  'prettier', -- conform, markdown
+  'pylint', -- nvim-lint, python
   'shellcheck',
   'shfmt',
+  'yapf', -- conform, python
 }
 
 return { servers = servers, tools = tools }
