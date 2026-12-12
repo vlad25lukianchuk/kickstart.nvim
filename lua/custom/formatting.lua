@@ -11,8 +11,6 @@ return {
       python = true,
       c = true,
       cpp = true,
-      -- No conform formatter for cmake: `lsp_format = 'fallback'` hands it to
-      -- cmake-language-server, which runs the `cmake-format` found on $PATH.
       cmake = true,
       markdown = true,
     }
@@ -27,7 +25,18 @@ return {
     python = { 'yapf' },
     c = { 'clang-format' },
     cpp = { 'clang-format' },
+    cmake = { 'cmake_format' },
     markdown = { 'prettier' },
     sh = {},
+  },
+  formatters = {
+    -- Use the project's own `cmake-format` if its `.venv` has one, so the venv
+    -- does not have to be active. Otherwise use the one on $PATH.
+    cmake_format = {
+      command = require('conform.util').find_executable({ '.venv/bin/cmake-format' }, 'cmake-format'),
+      -- It looks for `.cmake-format.py` from its working directory upwards, so
+      -- run it next to the file, not wherever nvim was started.
+      cwd = function(_, ctx) return ctx.dirname end,
+    },
   },
 }
