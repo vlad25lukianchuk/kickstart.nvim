@@ -3,5 +3,9 @@ test.sh
 .luarc.json
 nvim
 spell/
-lazy-lock.json
+
+# Tracked on purpose in this fork, as recommended for personal forks.
+# See `:help vim.pack-lockfile`
+# nvim-pack-lock.json
+
 .DS_Store

@@ -1,0 +1,88 @@
+-- Personal LSP server configurations and extra Mason tools.
+-- Merged into kickstart's `servers` table in SECTION 6 of `init.lua`.
+
+-- Remap clangd switch between sourcesn and headers to smaller command
+vim.api.nvim_create_user_command('Cssh', 'LspClangdSwitchSourceHeader', {})
+vim.api.nvim_create_user_command('Cssi', 'LspClangdShowSymbolInfo', {})
+
+---@type table<string, vim.lsp.Config>
+local servers = {
+  clangd = {
+    filetypes = { 'c', 'cc', 'cpp' },
+  },
+  cmake = {
+    buildDirectory = { 'build', 'cmake-build-*' },
+  },
+  ruby_lsp = {},
+  rubocop = {},
+  dockerls = {},
+  bashls = {},
+  jsonls = {},
+  texlab = {
+    settings = {
+      texlab = {
+        auxDirectory = 'build', -- generated files live in build/ (see .latexmkrc)
+        build = {
+          executable = 'latexmk',
+          args = { '-pdf', '-interaction=nonstopmode', '-synctex=1', '%f' },
+          onSave = true,
+          logDirectory = 'build', -- so build errors/warnings still surface in nvim
+          pdfDirectory = 'build', -- where the PDF is (used by forward search later)
+        },
+        chktex = {
+          onOpenAndSave = true,
+          onEdit = false,
+        },
+        latexFormatter = 'latexindent',
+        latexindent = {
+          ['local'] = 'latexindent.yaml',
+          modifyLineBreaks = false,
+        },
+      },
+    },
+  },
+  pylsp = {
+    settings = {
+      pylsp = {
+        configurationSources = { 'flake8', 'pylint', 'yapf' },
+        plugins = {
+          flake8 = {
+            enabled = true,
+            ignore = { 'E111', 'E114', 'E125', 'E121', 'E131' },
+            maxLineLength = 80,
+          },
+          black = { enabled = false },
+          autopep8 = { enabled = false },
+          mccabe = { enabled = false },
+          pycodestyle = { enabled = false },
+          pyflakes = { enabled = false },
+          pylint = { enabled = false }, -- does not work in venv
+          yapf = { enabled = false },
+        },
+      },
+    },
+  },
+  -- Merged on top of kickstart's own lua_ls config, which sets up the
+  -- runtime library paths and hands formatting to stylua.
+  lua_ls = {
+    settings = {
+      Lua = {
+        completion = {
+          callSnippet = 'Replace',
+        },
+      },
+    },
+  },
+}
+
+-- Extra Mason packages that are not language servers, so they do not show up
+-- as keys in `servers` above.
+local tools = {
+  'clang-format',
+  'flake8',
+  'jsonlint',
+  'shellcheck',
+  'shfmt',
+}
+
+return { servers = servers, tools = tools }
